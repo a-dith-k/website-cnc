@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>AURELIA CNC STUDIO — Architectural CNC Designing, Carving & Laser Fabrication</title>
+    <meta name="description"
+        content="Precision 2D & 3D CNC Designing, Routing, Wood Carving, Fiber Laser Metal Cutting & Architectural Signage for Architects, Builders & Homeowners." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        alabaster: '#FAF8F5',
+                        limestone: '#F2EFE9',
+                        espresso: '#18181B',
+                        brass: '#B47B38',
+                        brassDark: '#9A6528',
+                        brassTint: '#F4ECE1',
+                        stoneLine: '#E4DFD5',
+                        inkMuted: '#57534E',
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px -10px rgba(24, 24, 27, 0.08)',
+                        elevated: '0 22px 45px -15px rgba(24, 24, 27, 0.14)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            min-width: 0;
+        }
+
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #FAF8F5;
+            color: #18181B;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hide scrollbar on horizontal touch-scrollable filter rails */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Fluid Hero Typography */
+        .hero-headline {
+            font-size: clamp(2rem, 7.5vw, 3.5rem);
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+        }
+
+        /* Subtle architectural blueprint grid background */
+        .arch-grid {
+            background-image:
+                linear-gradient(to right, rgba(180, 123, 56, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(180, 123, 56, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Smooth slide-over drawer transitions */
+        #mobileBackdrop {
+            transition: opacity 0.28s ease;
+        }
+
+        #mobileDrawer {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-brass selection:text-white">
+
+    <!-- =========================================================
+       TOP DESKTOP/TABLET INFO STRIP
+  ========================================================== -->
+    <div class="hidden md:block bg-espresso text-stone-300 text-xs border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-5 truncate">
+                <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-brass"></i>
+                    <span>Bypass Road, Industrial Estate Hub — Kerala (Custom Branch Location)</span>
+                </span>
+                <span class="text-white/25">|</span>
+                <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock text-brass"></i>
+                    <span>Mon – Sat: 9:00 AM – 6:30 PM</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-5 shrink-0">
+                <a href="tel:+919037326303" class="hover:text-white transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-brass"></i>
+                    <span>+91 90373 26303</span>
+                </a>
+                <a href="mailto:projects@aureliacnc.in"
+                    class="hover:text-white transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelope text-brass"></i>
+                    <span>projects@aureliacnc.in</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+       FIXED RESPONSIVE NAVBAR (ZERO HORIZONTAL OVERFLOW)
+  ========================================================== -->
+    <header id="mainHeader"
+        class="fixed md:sticky top-0 left-0 right-0 max-w-full overflow-hidden z-[1010] bg-alabaster/95 backdrop-blur-md border-b border-stoneLine">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
+
+            <!-- Brand Logo + Truncation Guard -->
+            <a href="#top" class="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0 group">
+                <div
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-espresso text-brass flex items-center justify-center shrink-0 shadow-sm group-hover:bg-brass group-hover:text-white transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        <path d="M14 17.5h7M17.5 14v7" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-espresso block truncate">
+                        AURELIA <span class="text-brass">CNC</span>
+                    </span>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-inkMuted block truncate">
+                        Architectural &amp; Laser Studio
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-inkMuted shrink-0">
+                <a href="#clients" class="hover:text-espresso transition">Clients</a>
+                <a href="#commissions" class="hover:text-espresso transition">Major Works</a>
+                <a href="#gallery" class="hover:text-espresso transition">Photo Gallery</a>
+                <a href="#services" class="hover:text-espresso transition">Services &amp; Materials</a>
+                <a href="#contact" class="hover:text-espresso transition">Branch Studio</a>
+            </nav>
+
+            <!-- Right Actions: Desktop CTA + Modern Asymmetric 2-Line Mobile Pill Trigger -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <a href="#quote"
+                    class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brass hover:bg-brassDark text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <span>Get Quote</span>
+                </a>
+
+                <!-- Modern Asymmetric 2-Line Architectural Pill Button (Mobile/Tablet) -->
+                <button id="mobileMenuTrigger" type="button" onclick="toggleMobileMenu(event)"
+                    aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer"
+                    class="lg:hidden inline-flex items-center gap-2.5 px-3.5 h-11 rounded-full bg-espresso text-alabaster hover:bg-brass transition shadow-sm shrink-0 cursor-pointer touch-manipulation">
+                    <span id="menuTriggerLabel" class="text-xs font-semibold tracking-wider uppercase">Menu</span>
+                    <span class="relative w-5 h-3.5 flex flex-col justify-between items-end pointer-events-none">
+                        <span id="barTop"
+                            class="block h-[2px] w-5 bg-brass rounded-full transition-all duration-300 origin-center"></span>
+                        <span id="barBottom"
+                            class="block h-[2px] w-3.5 bg-alabaster rounded-full transition-all duration-300 origin-center"></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Spacer for fixed mobile header -->
+    <div class="h-16 md:hidden" aria-hidden="true"></div>
+
+    <!-- =========================================================
+       SLIDE-OVER MOBILE NAVIGATION DRAWER & BACKDROP
+       (Placed directly under <body> outside header stacking context)
+  ========================================================== -->
+    <div id="mobileBackdrop" onclick="closeMobileMenu()"
+        class="fixed inset-0 bg-espresso/60 backdrop-blur-xs z-[990] opacity-0 pointer-events-none lg:hidden"
+        aria-hidden="true"></div>
+
+    <aside id="mobileDrawer" aria-label="Mobile Navigation"
+        class="fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-alabaster border-l border-stoneLine z-[1000] translate-x-full lg:hidden flex flex-col justify-between pt-20 pb-6 px-5 overflow-y-auto shadow-2xl">
+        <div class="space-y-6">
+            <div class="pb-4 border-b border-stoneLine">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brass">Studio Navigation</p>
+                <p class="font-serif text-lg font-semibold text-espresso mt-0.5">Architectural CNC &amp; Laser</p>
+            </div>
+
+            <nav class="flex flex-col gap-1.5">
+                <a href="#clients" onclick="closeMobileMenu()"
+                    class="flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-limestone transition">
+                    <span>Trusted B2B Clients</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-brass"></i>
+                </a>
+                <a href="#commissions" onclick="closeMobileMenu()"
+                    class="flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-limestone transition">
+                    <span>Signature Commissions</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-brass"></i>
+                </a>
+                <a href="#gallery" onclick="closeMobileMenu()"
+                    class="flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-limestone transition">
+                    <span>Work Photo Gallery</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-brass"></i>
+                </a>
+                <a href="#services" onclick="closeMobileMenu()"
+                    class="flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-limestone transition">
+                    <span>Services &amp; Materials</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-brass"></i>
+                </a>
+                <a href="#quote" onclick="closeMobileMenu()"
+                    class="flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-limestone transition">
+                    <span>Instant Quote Builder</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-brass"></i>
+                </a>
+                <a href="#contact" onclick="closeMobileMenu()"
+                    class="flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-semibold text-espresso hover:bg-limestone transition">
+                    <span>Branch Location &amp; Hours</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-brass"></i>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-5 border-t border-stoneLine space-y-3">
+            <a href="#quote" onclick="closeMobileMenu()"
+                class="w-full py-3.5 px-4 rounded-xl bg-brass hover:bg-brassDark text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm">
+                <i class="fa-solid fa-compass-drafting"></i>
+                <span>Request Instant Quote</span>
+            </a>
+            <a href="tel:+919037326303"
+                class="w-full py-3 px-4 rounded-xl bg-limestone border border-stoneLine text-espresso font-semibold text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-phone text-brass"></i>
+                <span>Call +91 90373 26303</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+       1. EDITORIAL HERO SECTION
+  ========================================================== -->
+    <section id="top" class="relative arch-grid border-b border-stoneLine overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brassTint border border-brass/30 text-brassDark text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-brass animate-pulse"></span>
+                        <span>2D &amp; 3D CNC Routing • Fiber Laser • Architectural Signage</span>
+                    </div>
+
+                    <h1 class="hero-headline font-serif font-bold text-espresso">
+                        Precision CNC Carving &amp; Laser Craft for <span
+                            class="italic font-medium text-brass">Signature Spaces.</span>
+                    </h1>
+
+                    <p class="text-inkMuted text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Partnering with architects, interior designers, builders, and discerning homeowners to fabricate
+                        bespoke partition jaalis, 3D carved teakwood doors, exterior HPL &amp; cement board facades, and
+                        corporate metal signage.
+                    </p>
+
+                    <!-- Full-Width on Mobile CTAs -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+                        <a href="#quote"
+                            class="w-full sm:w-auto px-6 py-4 rounded-xl bg-espresso hover:bg-brass text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2.5 shadow-soft">
+                            <i class="fa-solid fa-calculator text-brass group-hover:text-white"></i>
+                            <span>Request Instant Quote</span>
+                        </a>
+                        <a href="#gallery"
+                            class="w-full sm:w-auto px-6 py-4 rounded-xl bg-limestone hover:bg-brassTint border border-stoneLine text-espresso font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2.5">
+                            <i class="fa-regular fa-images text-brass"></i>
+                            <span>Explore Gallery</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics Bar -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-4 border-t border-stoneLine">
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-espresso">1,200+</p>
+                            <p class="text-xs sm:text-sm text-inkMuted">Projects Delivered</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-espresso">12+ Grades</p>
+                            <p class="text-xs sm:text-sm text-inkMuted">Wood, HPL, Steel &amp; Acrylic</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-espresso">48 Hrs</p>
+                            <p class="text-xs sm:text-sm text-inkMuted">Express Batch Dispatch</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-espresso p-3 sm:p-4 shadow-elevated border border-espresso/10">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-stone-900">
+                            <!-- Architectural CNC Brass & Teak Showcase Illustration + Photo Wrapper -->
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+                                alt="Architectural CNC Carved Wood and Brass Interior Screen"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                class="w-full h-full object-cover opacity-90" />
+                            <!-- Crisp Architectural SVG Fallback -->
+                            <svg style="display:none;" viewBox="0 0 600 450" class="w-full h-full bg-espresso">
+                                <defs>
+                                    <pattern id="jaaliHero" width="60" height="60" patternUnits="userSpaceOnUse">
+                                        <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#B47B38"
+                                            stroke-width="1.5" opacity="0.65" />
+                                        <circle cx="30" cy="30" r="10" fill="none" stroke="#FAF8F5" stroke-width="1"
+                                            opacity="0.4" />
+                                    </pattern>
+                                </defs>
+                                <rect width="600" height="450" fill="#18181B" />
+                                <rect x="24" y="24" width="552" height="402" rx="16" fill="url(#jaaliHero)"
+                                    stroke="#B47B38" stroke-width="2" />
+                                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#FAF8F5"
+                                    font-family="Georgia, serif" font-size="24">3D CNC Architectural Screen</text>
+                            </svg>
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent">
+                            </div>
+
+                            <!-- Precision Tolerance Badge -->
+                            <div
+                                class="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1.5 rounded-xl bg-espresso/90 backdrop-blur-md border border-white/15 text-alabaster text-xs font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-crosshairs text-brass"></i>
+                                <span>±0.1mm Precision</span>
+                            </div>
+
+                            <!-- Express Turnaround Badge -->
+                            <div
+                                class="absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1.5 rounded-xl bg-brass text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>48h Express Turnaround</span>
+                            </div>
+
+                            <!-- Bottom Caption inside Image -->
+                            <div
+                                class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 p-3.5 rounded-xl bg-alabaster/95 backdrop-blur-md border border-stoneLine">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-brass">Featured Studio
+                                    Capability</p>
+                                <p class="font-serif font-bold text-sm sm:text-base text-espresso mt-0.5">
+                                    Multi-Axis 3D Wood Relief &amp; Fiber Laser Metal Jaali
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       2. TRUSTED B2B CLIENT SHOWCASE STRIP
+  ========================================================== -->
+    <section id="clients" class="py-12 sm:py-16 bg-limestone border-b border-stoneLine">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brass block mb-1.5">Trusted B2B
+                        Partners</span>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">
+                        Preferred Fabrication Partner for Builders &amp; Architects
+                    </h2>
+                </div>
+                <a href="#quote"
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-brassDark hover:text-espresso transition">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span>Open a B2B Trade &amp; Studio Account &rarr;</span>
+                </a>
+            </div>
+
+            <!-- 8 Partner Cards (Customizable for your branch clients) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <div
+                    class="p-4 rounded-2xl bg-alabaster border border-stoneLine hover:border-brass transition flex flex-col justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brass">Builder &amp;
+                        Developer</span>
+                    <p class="font-serif font-bold text-base sm:text-lg text-espresso mt-1">Asset Homes</p>
+                    <p class="text-xs text-inkMuted mt-1">Facade Jaalis &amp; Lobby Signage</p>
+                </div>
+                <div
+                    class="p-4 rounded-2xl bg-alabaster border border-stoneLine hover:border-brass transition flex flex-col justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brass">Builder &amp;
+                        Developer</span>
+                    <p class="font-serif font-bold text-base sm:text-lg text-espresso mt-1">Skyline Builders</p>
+                    <p class="text-xs text-inkMuted mt-1">Balcony Screens &amp; Flat Numbers</p>
+                </div>
+                <div
+                    class="p-4 rounded-2xl bg-alabaster border border-stoneLine hover:border-brass transition flex flex-col justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brass">Interior Studio</span>
+                    <p class="font-serif font-bold text-base sm:text-lg text-espresso mt-1">Philips Interio</p>
+                    <p class="text-xs text-inkMuted mt-1">WPC Partitions &amp; Wall Panels</p>
+                </div>
+                <div
+                    class="p-4 rounded-2xl bg-alabaster border border-stoneLine hover:border-brass transition flex flex-col justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brass">Builder &amp;
+                        Developer</span>
+                    <p class="font-serif font-bold text-base sm:text-lg text-espresso mt-1">Nucleus Builders</p>
+                    <p class="text-xs text-inkMuted mt-1">HPL Cladding &amp; Gate Inserts</p>
+                </div>
+                <div
+                    class="p-4 rounded-2xl bg-alabaster border border-stoneLine hover:border-brass transition flex flex-col justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brass">Architecture Firm</span>
+                    <p class="font-serif font-bold text-base sm:text-lg text-espresso mt-1">Eminence Architects</p>
+                    <p class="text-xs text-inkMuted mt-1">3D Teak Doors &amp; Custom Louvers</p>
+                </div>
+                <div
+                    class="p-4 rounded-2xl bg-alabaster border border-stoneLine hover:border-brass transition flex flex-col justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brass">Turnkey Interiors</span>
+                    <p class="font-serif font-bold text-base sm:text-lg text-espresso mt-1">Design4Interiors</p>
+                    <p class="text-xs text-inkMuted mt-1">Pooja Units &amp; Fluted Panels</p>
+                </div>
+                <div
+                    class="p-4 rounded-2xl bg-alabaster border border-stoneLine hover:border-brass transition flex flex-col justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brass">Commercial Fit-Out</span>
+                    <p class="font-serif font-bold text-base sm:text-lg text-espresso mt-1">Aura Spaces</p>
+                    <p class="text-xs text-inkMuted mt-1">Brass &amp; Acrylic Brand Logos</p>
+                </div>
+                <div
+                    class="p-4 rounded-2xl bg-espresso text-alabaster border border-espresso flex flex-col justify-between">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brass">Trade Priority</span>
+                    <p class="font-serif font-bold text-base sm:text-lg text-white mt-1">Your Studio / Firm</p>
+                    <a href="#quote" class="text-xs text-brass hover:underline mt-1 inline-block font-semibold">Request
+                        Rate Card &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       3. SIGNATURE COMMISSIONS (4 MAJOR WORKS CASE STUDIES)
+  ========================================================== -->
+    <section id="commissions" class="py-14 sm:py-20 bg-alabaster border-b border-stoneLine">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brass block mb-2">Signature
+                    Commissions</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-4xl text-espresso">
+                    Flagship Architectural &amp; Industrial Works
+                </h2>
+                <p class="text-inkMuted text-sm sm:text-base mt-2.5">
+                    Engineered from CAD drawings to site-ready finishing with strict material nesting and quality
+                    inspection.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Commission 1 -->
+                <article
+                    class="rounded-3xl bg-limestone border border-stoneLine overflow-hidden shadow-soft flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[16/10] bg-espresso overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80"
+                                alt="3D Teakwood Temple and Villa Entrance Door"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            <svg style="display:none;" viewBox="0 0 640 400" class="w-full h-full bg-espresso">
+                                <rect width="640" height="400" fill="#27201C" />
+                                <rect x="180" y="30" width="280" height="340" rx="12" fill="none" stroke="#B47B38"
+                                    stroke-width="3" />
+                                <circle cx="320" cy="200" r="75" fill="none" stroke="#B47B38" stroke-width="2" />
+                                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#FAF8F5"
+                                    font-family="Georgia, serif" font-size="20">3D Teakwood Entrance Door</text>
+                            </svg>
+                            <span
+                                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/90 text-alabaster text-xs font-semibold">
+                                3D Relief Wood Carving
+                            </span>
+                        </div>
+
+                        <div class="p-5 sm:p-7">
+                            <h3 class="font-serif font-bold text-xl sm:text-2xl text-espresso">
+                                3D Teakwood Temple &amp; Villa Entrance Doors
+                            </h3>
+                            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+                                Deep-relief traditional and contemporary motifs carved on seasoned Burma teakwood slabs
+                                with multi-stage ball-nose finishing.
+                            </p>
+
+                            <div
+                                class="grid grid-cols-3 gap-2 mt-5 p-3 rounded-2xl bg-alabaster border border-stoneLine text-xs">
+                                <div>
+                                    <span class="text-inkMuted block">Material</span>
+                                    <span class="font-bold text-espresso">42mm Burma Teak</span>
+                                </div>
+                                <div>
+                                    <span class="text-inkMuted block">Dimensions</span>
+                                    <span class="font-bold text-espresso">8ft × 4.5ft Double</span>
+                                </div>
+                                <div>
+                                    <span class="text-inkMuted block">Turnaround</span>
+                                    <span class="font-bold text-brassDark">4 Working Days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 sm:px-7 pb-6">
+                        <button type="button"
+                            onclick="prefillAndScroll('3D Wooden Door & Gate Carving', 'Wood & Teak', '8ft x 4.5ft')"
+                            class="w-full py-3 px-4 rounded-xl bg-espresso hover:bg-brass text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Request Quote for Similar Door</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Commission 2 -->
+                <article
+                    class="rounded-3xl bg-limestone border border-stoneLine overflow-hidden shadow-soft flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[16/10] bg-espresso overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80"
+                                alt="Perforated Corten and Mild Steel Facade Jaali"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            <svg style="display:none;" viewBox="0 0 640 400" class="w-full h-full bg-espresso">
+                                <rect width="640" height="400" fill="#18181B" />
+                                <rect x="60" y="40" width="520" height="320" fill="none" stroke="#B47B38"
+                                    stroke-width="2" />
+                                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#FAF8F5"
+                                    font-family="Georgia, serif" font-size="20">Fiber Laser MS &amp; Corten
+                                    Facade</text>
+                            </svg>
+                            <span
+                                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/90 text-alabaster text-xs font-semibold">
+                                Fiber Laser Metalwork
+                            </span>
+                        </div>
+
+                        <div class="p-5 sm:p-7">
+                            <h3 class="font-serif font-bold text-xl sm:text-2xl text-espresso">
+                                Perforated Corten &amp; Mild Steel Facade Jaali
+                            </h3>
+                            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+                                Weather-resistant exterior elevation screens and sliding compound gates cut with
+                                burr-free fiber laser accuracy for commercial &amp; villa exteriors.
+                            </p>
+
+                            <div
+                                class="grid grid-cols-3 gap-2 mt-5 p-3 rounded-2xl bg-alabaster border border-stoneLine text-xs">
+                                <div>
+                                    <span class="text-inkMuted block">Material</span>
+                                    <span class="font-bold text-espresso">3mm MS / Corten</span>
+                                </div>
+                                <div>
+                                    <span class="text-inkMuted block">Dimensions</span>
+                                    <span class="font-bold text-espresso">12ft × 8ft Modular</span>
+                                </div>
+                                <div>
+                                    <span class="text-inkMuted block">Turnaround</span>
+                                    <span class="font-bold text-brassDark">3 Working Days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 sm:px-7 pb-6">
+                        <button type="button"
+                            onclick="prefillAndScroll('Laser Cutting & Metal Fabrication', 'Mild Steel & Stainless Steel', '12ft x 8ft')"
+                            class="w-full py-3 px-4 rounded-xl bg-espresso hover:bg-brass text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Request Quote for Metal Jaali</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Commission 3 -->
+                <article
+                    class="rounded-3xl bg-limestone border border-stoneLine overflow-hidden shadow-soft flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[16/10] bg-espresso overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+                                alt="Brass and Backlit Acrylic Corporate Signage"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            <svg style="display:none;" viewBox="0 0 640 400" class="w-full h-full bg-espresso">
+                                <rect width="640" height="400" fill="#1E1E22" />
+                                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#B47B38"
+                                    font-family="Georgia, serif" font-size="22">PVD Brass &amp; Backlit Signage</text>
+                            </svg>
+                            <span
+                                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/90 text-alabaster text-xs font-semibold">
+                                Corporate Branding &amp; Signage
+                            </span>
+                        </div>
+
+                        <div class="p-5 sm:p-7">
+                            <h3 class="font-serif font-bold text-xl sm:text-2xl text-espresso">
+                                Brass &amp; Backlit Acrylic Corporate Signage
+                            </h3>
+                            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+                                PVD brushed-brass stainless steel 3D channel letters paired with flame-polished cast
+                                acrylic diffusers for luxury retail &amp; corporate lobbies.
+                            </p>
+
+                            <div
+                                class="grid grid-cols-3 gap-2 mt-5 p-3 rounded-2xl bg-alabaster border border-stoneLine text-xs">
+                                <div>
+                                    <span class="text-inkMuted block">Material</span>
+                                    <span class="font-bold text-espresso">SS-304 + 12mm Acrylic</span>
+                                </div>
+                                <div>
+                                    <span class="text-inkMuted block">Dimensions</span>
+                                    <span class="font-bold text-espresso">10ft × 2.5ft Fascia</span>
+                                </div>
+                                <div>
+                                    <span class="text-inkMuted block">Turnaround</span>
+                                    <span class="font-bold text-brassDark">48 Hours</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 sm:px-7 pb-6">
+                        <button type="button"
+                            onclick="prefillAndScroll('Signage, 3D Letters & Branding', 'Acrylic & Polycarbonate', '10ft x 2.5ft')"
+                            class="w-full py-3 px-4 rounded-xl bg-espresso hover:bg-brass text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Request Quote for 3D Signage</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Commission 4 -->
+                <article
+                    class="rounded-3xl bg-limestone border border-stoneLine overflow-hidden shadow-soft flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[16/10] bg-espresso overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80"
+                                alt="Multiwood and HPL Luxury Interior Partitions"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            <svg style="display:none;" viewBox="0 0 640 400" class="w-full h-full bg-espresso">
+                                <rect width="640" height="400" fill="#2A2622" />
+                                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#FAF8F5"
+                                    font-family="Georgia, serif" font-size="20">WPC &amp; HPL Luxury Partitions</text>
+                            </svg>
+                            <span
+                                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/90 text-alabaster text-xs font-semibold">
+                                Interior Architecture
+                            </span>
+                        </div>
+
+                        <div class="p-5 sm:p-7">
+                            <h3 class="font-serif font-bold text-xl sm:text-2xl text-espresso">
+                                Multiwood &amp; HPL Luxury Interior Partitions
+                            </h3>
+                            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+                                100% waterproof WPC/Multiwood living-dining dividers and exterior-grade Fundermax/Stylam
+                                HPL screens with zero-chip router edges.
+                            </p>
+
+                            <div
+                                class="grid grid-cols-3 gap-2 mt-5 p-3 rounded-2xl bg-alabaster border border-stoneLine text-xs">
+                                <div>
+                                    <span class="text-inkMuted block">Material</span>
+                                    <span class="font-bold text-espresso">18mm WPC / 8mm HPL</span>
+                                </div>
+                                <div>
+                                    <span class="text-inkMuted block">Dimensions</span>
+                                    <span class="font-bold text-espresso">8ft × 4ft Standard</span>
+                                </div>
+                                <div>
+                                    <span class="text-inkMuted block">Turnaround</span>
+                                    <span class="font-bold text-brassDark">24 – 48 Hours</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 sm:px-7 pb-6">
+                        <button type="button"
+                            onclick="prefillAndScroll('2D/3D Partition & Jaali Cutting', 'Multiwood / WPC', '8ft x 4ft')"
+                            class="w-full py-3 px-4 rounded-xl bg-espresso hover:bg-brass text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Request Quote for Partition</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       4. INTERACTIVE WORK PHOTO GALLERY WITH LIGHTBOX
+  ========================================================== -->
+    <section id="gallery" class="py-14 sm:py-20 bg-limestone border-b border-stoneLine">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brass block mb-2">Portfolio &amp;
+                        Archive</span>
+                    <h2 class="font-serif font-bold text-2xl sm:text-4xl text-espresso">
+                        Completed Works Photo Gallery
+                    </h2>
+                    <p class="text-inkMuted text-sm sm:text-base mt-2">
+                        Tap any project to inspect full material thickness, cutting process, dimensions, and request the
+                        same design.
+                    </p>
+                </div>
+
+                <!-- Touch-Scrollable Filter Pills on Mobile -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+                    <button type="button" data-gallery-filter="all"
+                        class="gallery-filter-btn active shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-white transition cursor-pointer">
+                        All Works
+                    </button>
+                    <button type="button" data-gallery-filter="partitions"
+                        class="gallery-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-alabaster text-espresso border border-stoneLine hover:border-brass transition cursor-pointer">
+                        Partitions &amp; Jaali
+                    </button>
+                    <button type="button" data-gallery-filter="doors"
+                        class="gallery-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-alabaster text-espresso border border-stoneLine hover:border-brass transition cursor-pointer">
+                        Carved Doors &amp; Gates
+                    </button>
+                    <button type="button" data-gallery-filter="signage"
+                        class="gallery-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-alabaster text-espresso border border-stoneLine hover:border-brass transition cursor-pointer">
+                        Signage &amp; 3D Letters
+                    </button>
+                    <button type="button" data-gallery-filter="facades"
+                        class="gallery-filter-btn shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-alabaster text-espresso border border-stoneLine hover:border-brass transition cursor-pointer">
+                        Facades &amp; Industrial
+                    </button>
+                </div>
+            </div>
+
+            <!-- 8-Card Responsive Grid -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       5. SERVICES & INTERACTIVE MATERIAL INSPECTOR
+  ========================================================== -->
+    <section id="services" class="py-14 sm:py-20 bg-alabaster border-b border-stoneLine">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Services Header + Division Filter -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brass block mb-2">Capabilities</span>
+                    <h2 class="font-serif font-bold text-2xl sm:text-4xl text-espresso">
+                        CNC &amp; Fiber Laser Fabrication Divisions
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+                    <button type="button" data-service-filter="all"
+                        class="service-filter-btn active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-espresso text-white transition cursor-pointer">
+                        All Divisions
+                    </button>
+                    <button type="button" data-service-filter="architectural"
+                        class="service-filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-limestone text-espresso border border-stoneLine hover:border-brass transition cursor-pointer">
+                        Architectural &amp; Interior
+                    </button>
+                    <button type="button" data-service-filter="signage"
+                        class="service-filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-limestone text-espresso border border-stoneLine hover:border-brass transition cursor-pointer">
+                        Signage &amp; Branding
+                    </button>
+                    <button type="button" data-service-filter="industrial"
+                        class="service-filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-limestone text-espresso border border-stoneLine hover:border-brass transition cursor-pointer">
+                        Industrial &amp; Laser
+                    </button>
+                </div>
+            </div>
+
+            <!-- Services Cards Grid -->
+            <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Interactive Material Compatibility Inspector -->
+            <div class="rounded-3xl bg-limestone border border-stoneLine p-5 sm:p-8 lg:p-10 shadow-soft">
+                <div class="max-w-2xl mb-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brass block mb-1.5">Material
+                        Compatibility Matrix</span>
+                    <h3 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">
+                        Interactive Sheet &amp; Metal Spec Inspector
+                    </h3>
+                    <p class="text-inkMuted text-xs sm:text-sm mt-1.5">
+                        Select a material grade below to check supported sheet thicknesses, cutting tolerance, and
+                        recommended finishes.
+                    </p>
+                </div>
+
+                <!-- Horizontal Touch-Scrollable Material Pills -->
+                <div id="materialPills"
+                    class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 -mx-5 px-5 sm:mx-0 sm:px-0 mb-6">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Live Selected Material Specification Card -->
+                <div id="materialSpecCard" class="rounded-2xl bg-alabaster border border-stoneLine p-5 sm:p-7">
+                    <div
+                        class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-stoneLine">
+                        <div>
+                            <span id="matCategoryBadge"
+                                class="inline-block px-3 py-1 rounded-full bg-brassTint text-brassDark text-xs font-bold uppercase tracking-wider">
+                                Natural Hardwood
+                            </span>
+                            <h4 id="matTitle" class="font-serif font-bold text-xl sm:text-2xl text-espresso mt-2">
+                                Wood &amp; Teak
+                            </h4>
+                            <p id="matSummary" class="text-inkMuted text-sm mt-1">
+                                Seasoned Burma teak, mahogany, and hardwood slabs machined for 3D relief doors, temple
+                                panels, and bespoke furniture.
+                            </p>
+                        </div>
+                        <button type="button" id="matUseInQuoteBtn"
+                            class="shrink-0 px-5 py-3 rounded-xl bg-espresso hover:bg-brass text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            Select for Quote &rarr;
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5">
+                        <div class="p-4 rounded-xl bg-limestone border border-stoneLine">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-inkMuted block">Supported
+                                Thickness</span>
+                            <span id="matThickness"
+                                class="font-serif font-bold text-base sm:text-lg text-espresso mt-1 block">6mm – 75mm
+                                Solid</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-limestone border border-stoneLine">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-inkMuted block">Cutting
+                                Tolerance</span>
+                            <span id="matTolerance"
+                                class="font-serif font-bold text-base sm:text-lg text-espresso mt-1 block">±0.15mm
+                                3-Axis CNC</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-limestone border border-stoneLine">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-inkMuted block">Recommended
+                                Finish</span>
+                            <span id="matFinish"
+                                class="font-serif font-bold text-base sm:text-lg text-brassDark mt-1 block">PU Matte /
+                                Melamine</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-stoneLine flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-espresso mr-1">Ideal Applications:</span>
+                        <div id="matApps" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+       6. CONVERSION-FOCUSED INSTANT QUOTE & WHATSAPP CONFIGURATOR
+  ========================================================== -->
+    <section id="quote" class="py-14 sm:py-20 bg-limestone border-b border-stoneLine">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+                <!-- Left Form Column -->
+                <div
+                    class="lg:col-span-7 rounded-3xl bg-alabaster border border-stoneLine p-5 sm:p-8 lg:p-10 shadow-soft">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brass block mb-2">Fast CAD &amp; Cost
+                        Desk</span>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-espresso">
+                        Configure Your CNC / Laser Job Quote
+                    </h2>
+                    <p class="text-inkMuted text-sm mt-1.5 mb-6">
+                        Select your service, material, and approximate dimensions to generate a structured spec and send
+                        directly via WhatsApp.
+                    </p>
+
+                    <form id="quoteForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="qName"
+                                    class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Your
+                                    Name / Firm *</label>
+                                <input id="qName" type="text" required placeholder="e.g., Ar. Menon / Studio Craft"
+                                    class="w-full px-4 py-3 rounded-xl bg-limestone border border-stoneLine text-espresso text-base sm:text-sm focus:outline-none focus:border-brass" />
+                            </div>
+                            <div>
+                                <label for="qRole"
+                                    class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Client
+                                    Profile</label>
+                                <select id="qRole"
+                                    class="w-full px-4 py-3 rounded-xl bg-limestone border border-stoneLine text-espresso text-base sm:text-sm focus:outline-none focus:border-brass">
+                                    <option value="Architect / Interior Designer">Architect / Interior Designer</option>
+                                    <option value="Builder / Contractor">Builder / Contractor</option>
+                                    <option value="Homeowner">Homeowner</option>
+                                    <option value="Corporate / Retail">Corporate / Retail</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="qService"
+                                    class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Service
+                                    Category</label>
+                                <select id="qService"
+                                    class="w-full px-4 py-3 rounded-xl bg-limestone border border-stoneLine text-espresso text-base sm:text-sm focus:outline-none focus:border-brass">
+                                    <option value="2D/3D Partition & Jaali Cutting">2D/3D Partition &amp; Jaali Cutting
+                                    </option>
+                                    <option value="3D Wooden Door & Gate Carving">3D Wooden Door &amp; Gate Carving
+                                    </option>
+                                    <option value="Exterior Facade & Arch Cladding">Exterior Facade &amp; Arch Cladding
+                                    </option>
+                                    <option value="Signage, 3D Letters & Branding">Signage, 3D Letters &amp; Branding
+                                    </option>
+                                    <option value="Laser Cutting & Metal Fabrication">Laser Cutting &amp; Metal
+                                        Fabrication</option>
+                                    <option value="Trophies, Mementos & Name Plates">Trophies, Mementos &amp; Name
+                                        Plates</option>
+                                    <option value="3D Prototyping & Mould Making">3D Prototyping &amp; Mould Making
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="qMaterial"
+                                    class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Material
+                                    Grade</label>
+                                <select id="qMaterial"
+                                    class="w-full px-4 py-3 rounded-xl bg-limestone border border-stoneLine text-espresso text-base sm:text-sm focus:outline-none focus:border-brass">
+                                    <option value="Multiwood / WPC">Multiwood / WPC</option>
+                                    <option value="Wood & Teak">Wood &amp; Teak</option>
+                                    <option value="MDF & Plywood">MDF &amp; Plywood</option>
+                                    <option value="HPL (Stylam / Fundermax)">HPL (Stylam / Fundermax)</option>
+                                    <option value="Cement Board (Shera / SCG)">Cement Board (Shera / SCG)</option>
+                                    <option value="ACP">ACP (Aluminium Composite)</option>
+                                    <option value="Acrylic & Polycarbonate">Acrylic &amp; Polycarbonate</option>
+                                    <option value="Mild Steel & Stainless Steel">Mild Steel &amp; Stainless Steel
+                                    </option>
+                                    <option value="Thermocol">Thermocol (3D Moulds)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="qDimensions"
+                                    class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Approx.
+                                    Dimensions (W × H)</label>
+                                <input id="qDimensions" type="text" value="8ft x 4ft"
+                                    placeholder="e.g., 8ft x 4ft or 2400mm x 1200mm"
+                                    class="w-full px-4 py-3 rounded-xl bg-limestone border border-stoneLine text-espresso text-base sm:text-sm focus:outline-none focus:border-brass" />
+                            </div>
+                            <div>
+                                <label for="qQty"
+                                    class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Quantity
+                                    (Sheets / Panels)</label>
+                                <input id="qQty" type="number" min="1" max="500" value="2"
+                                    class="w-full px-4 py-3 rounded-xl bg-limestone border border-stoneLine text-espresso text-base sm:text-sm focus:outline-none focus:border-brass" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="qNotes"
+                                class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Project
+                                Notes / Thickness / CAD File Status</label>
+                            <textarea id="qNotes" rows="3"
+                                placeholder="e.g., 18mm WPC jaali pattern for living room partition, AutoCAD DXF ready..."
+                                class="w-full px-4 py-3 rounded-xl bg-limestone border border-stoneLine text-espresso text-base sm:text-sm focus:outline-none focus:border-brass"></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Live Spec Summary & Action Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div
+                        class="rounded-3xl bg-espresso text-alabaster p-6 sm:p-8 shadow-elevated border border-white/10">
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-brass">Live Job Spec
+                                Summary</span>
+                            <span id="turnaroundBadge"
+                                class="px-3 py-1 rounded-full bg-brass/20 text-brass text-xs font-semibold">
+                                Est. 24–48h Turnaround
+                            </span>
+                        </div>
+
+                        <div id="liveSpecOutput"
+                            class="py-5 space-y-2.5 text-sm text-stone-200 font-mono leading-relaxed">
+                            <!-- Dynamically updated -->
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+                            <button type="button" onclick="sendWhatsAppQuote()"
+                                class="w-full py-4 px-5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-espresso font-bold text-sm sm:text-base transition flex items-center justify-center gap-2.5 shadow-md cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Send via WhatsApp</span>
+                            </button>
+
+                            <button type="button" onclick="copyJobSpec()"
+                                class="w-full py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-alabaster font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-regular fa-copy text-brass"></i>
+                                <span>Copy Spec</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CAD File Submission Note -->
+                    <div class="rounded-2xl bg-alabaster border border-stoneLine p-5 flex items-start gap-3.5">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-brassTint text-brassDark flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-file-pen"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-bold text-base text-espresso">Have AutoCAD (.DXF / .DWG) or
+                                CorelDRAW Files?</h3>
+                            <p class="text-xs text-inkMuted mt-1 leading-relaxed">
+                                Send your vector files on WhatsApp or email <span
+                                    class="font-semibold text-espresso">projects@aureliacnc.in</span> for free nesting
+                                optimization before cutting.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+       7. BRANCH LOCATION, CONTACT & ESPRESSO FOOTER
+  ========================================================== -->
+    <footer id="contact" class="bg-espresso text-stone-300 pt-14 pb-24 sm:pb-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-white/10">
+
+                <!-- Brand Column -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-brass text-white flex items-center justify-center">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <span class="font-serif font-bold text-xl text-white">AURELIA <span
+                                class="text-brass">CNC</span></span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+                        Architectural 2D &amp; 3D CNC routing, wood carving, fiber laser metal cutting, and custom
+                        branding fabrication studio.
+                    </p>
+                </div>
+
+                <!-- Core Services -->
+                <div>
+                    <h4 class="font-serif font-bold text-base text-white mb-3.5">Fabrication Services</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-stone-400">
+                        <li><a href="#services" class="hover:text-brass transition">2D &amp; 3D Partition Jaali
+                                Cutting</a></li>
+                        <li><a href="#services" class="hover:text-brass transition">Carved Wooden Doors &amp; Gates</a>
+                        </li>
+                        <li><a href="#services" class="hover:text-brass transition">HPL &amp; Cement Board Facades</a>
+                        </li>
+                        <li><a href="#services" class="hover:text-brass transition">Fiber Laser MS &amp; SS Cutting</a>
+                        </li>
+                        <li><a href="#services" class="hover:text-brass transition">3D Acrylic &amp; Brass Signage</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Materials -->
+                <div>
+                    <h4 class="font-serif font-bold text-base text-white mb-3.5">Supported Materials</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-stone-400">
+                        <li>Burma Teak, Wood &amp; Plywood</li>
+                        <li>Multiwood (WPC) &amp; HDHMR / MDF</li>
+                        <li>Stylam &amp; Fundermax HPL</li>
+                        <li>Shera &amp; SCG Cement Boards</li>
+                        <li>Stainless Steel, Mild Steel &amp; Acrylic</li>
+                    </ul>
+                </div>
+
+                <!-- Customizable Branch Location -->
+                <div>
+                    <h4 class="font-serif font-bold text-base text-white mb-3.5">Branch Workshop &amp; Desk</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-stone-400">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brass mt-1 shrink-0"></i>
+                            <span>Plot 14, Bypass Industrial Park, New Branch Hub, Kerala – 682025</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-brass shrink-0"></i>
+                            <a href="tel:+919037326303" class="hover:text-white transition">+91 90373 26303</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-brass shrink-0"></i>
+                            <a href="mailto:projects@aureliacnc.in"
+                                class="hover:text-white transition">projects@aureliacnc.in</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+                <p>&copy; <span id="currentYear"></span> Aurelia CNC Studio. All rights reserved.</p>
+                <p>Built for Architects, Interior Designers, Builders &amp; Homeowners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+       FLOATING BOTTOM-RIGHT WHATSAPP QUICK-CHAT BUTTON
+  ========================================================== -->
+    <button type="button" onclick="openQuickWhatsApp()" aria-label="Chat on WhatsApp"
+        class="fixed bottom-4 right-4 z-[900] inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-espresso font-bold text-xs sm:text-sm shadow-elevated transition cursor-pointer">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span>WhatsApp Desk</span>
+    </button>
+
+    <!-- =========================================================
+       FULL-SCREEN LIGHTBOX MODAL FOR GALLERY PROJECTS
+  ========================================================== -->
+    <div id="galleryLightbox" onclick="if(event.target === this) closeLightbox();"
+        class="fixed inset-0 z-[1050] bg-espresso/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6"
+        role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+        <div
+            class="w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-3xl bg-alabaster border border-stoneLine shadow-2xl">
+            <!-- Sticky Top Close Bar -->
+            <div
+                class="sticky top-0 z-10 bg-alabaster/95 backdrop-blur-md px-5 py-3.5 border-b border-stoneLine flex items-center justify-between gap-3">
+                <span id="lbCategory" class="text-xs font-bold uppercase tracking-wider text-brass">Category</span>
+                <button type="button" onclick="closeLightbox()" aria-label="Close Preview"
+                    class="w-9 h-9 rounded-full bg-limestone hover:bg-espresso hover:text-white text-espresso flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Lightbox Body -->
+            <div class="p-5 sm:p-7 space-y-5">
+                <div class="rounded-2xl overflow-hidden aspect-[16/10] bg-espresso relative">
+                    <img id="lbImage" src="" alt="" class="w-full h-full object-cover" />
+                </div>
+
+                <div>
+                    <h3 id="lbTitle" class="font-serif font-bold text-xl sm:text-2xl text-espresso"></h3>
+                    <p id="lbDesc" class="text-inkMuted text-sm mt-2 leading-relaxed"></p>
+                </div>
+
+                <div
+                    class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-limestone border border-stoneLine text-xs">
+                    <div>
+                        <span class="text-inkMuted block">Material &amp; Grade</span>
+                        <span id="lbMaterial" class="font-bold text-espresso mt-0.5 block"></span>
+                    </div>
+                    <div>
+                        <span class="text-inkMuted block">Standard Dimensions</span>
+                        <span id="lbDimensions" class="font-bold text-espresso mt-0.5 block"></span>
+                    </div>
+                    <div>
+                        <span class="text-inkMuted block">Fabrication Process</span>
+                        <span id="lbProcess" class="font-bold text-brassDark mt-0.5 block"></span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                    <button type="button" id="lbInquireBtn"
+                        class="w-full sm:flex-1 py-3.5 px-5 rounded-xl bg-espresso hover:bg-brass text-white font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-compass-drafting text-brass"></i>
+                        <span>Inquire About This Design</span>
+                    </button>
+                    <button type="button" onclick="closeLightbox()"
+                        class="w-full sm:w-auto py-3.5 px-5 rounded-xl bg-limestone border border-stoneLine text-espresso font-semibold text-sm transition cursor-pointer">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+       TOAST FEEDBACK BANNER
+  ========================================================== -->
+    <div id="toastBanner"
+        class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[1100] px-4 py-2.5 rounded-full bg-espresso text-alabaster text-xs sm:text-sm font-semibold shadow-elevated border border-white/10 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-circle-check text-brass"></i>
+        <span id="toastText">Copied to clipboard</span>
+    </div>
+
+    <!-- =========================================================
+       JAVASCRIPT LOGIC & CONFIGURABLE BRANCH SETTINGS
+  ========================================================== -->
+    <script>
+        // ===========================================================
+        // CUSTOMIZABLE BRANCH CONFIGURATION
+        // ===========================================================
+        const BRANCH_WHATSAPP_NUMBER = '919037326303'; // Replace with your branch WhatsApp number (country code + digits, no +)
+        const BRANCH_NAME = 'Aurelia CNC Studio';
+
+        // ===========================================================
+        // 1. BULLETPROOF SLIDE-OVER MOBILE MENU CONTROLS
+        // ===========================================================
+        let isMobileMenuOpen = false;
+
+        function openMobileMenu() {
+            const drawer = document.getElementById('mobileDrawer');
+            const backdrop = document.getElementById('mobileBackdrop');
+            const trigger = document.getElementById('mobileMenuTrigger');
+            const label = document.getElementById('menuTriggerLabel');
+            const barTop = document.getElementById('barTop');
+            const barBottom = document.getElementById('barBottom');
+
+            isMobileMenuOpen = true;
+            drawer.classList.remove('translate-x-full');
+            drawer.classList.add('translate-x-0');
+
+            backdrop.classList.remove('opacity-0', 'pointer-events-none');
+            backdrop.classList.add('opacity-100', 'pointer-events-auto');
+
+            trigger.setAttribute('aria-expanded', 'true');
+            label.textContent = 'Close';
+
+            // Morph asymmetric 2-line bars into crisp X
+            barTop.style.transform = 'translateY(6px) rotate(45deg)';
+            barBottom.style.width = '20px';
+            barBottom.style.transform = 'translateY(-6px) rotate(-45deg)';
+
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById('mobileDrawer');
+            const backdrop = document.getElementById('mobileBackdrop');
+            const trigger = document.getElementById('mobileMenuTrigger');
+            const label = document.getElementById('menuTriggerLabel');
+            const barTop = document.getElementById('barTop');
+            const barBottom = document.getElementById('barBottom');
+
+            isMobileMenuOpen = false;
+            drawer.classList.add('translate-x-full');
+            drawer.classList.remove('translate-x-0');
+
+            backdrop.classList.add('opacity-0', 'pointer-events-none');
+            backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+
+            trigger.setAttribute('aria-expanded', 'false');
+            label.textContent = 'Menu';
+
+            barTop.style.transform = 'none';
+            barBottom.style.width = '14px';
+            barBottom.style.transform = 'none';
+
+            document.body.style.overflow = '';
+        }
+
+        function toggleMobileMenu(e) {
+            if (e) e.stopPropagation();
+            if (isMobileMenuOpen) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (isMobileMenuOpen) closeMobileMenu();
+                closeLightbox();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024 && isMobileMenuOpen) {
+                closeMobileMenu();
+            }
+        });
+
+        // ===========================================================
+        // 2. WORK PHOTO GALLERY DATA & LIGHTBOX
+        // ===========================================================
+        const galleryProjects = [
+            {
+                id: 1,
+                category: 'partitions',
+                categoryLabel: 'Partitions & Jaali',
+                title: 'Geometric WPC Living-Dining Partition',
+                material: 'Multiwood / WPC',
+                materialSpec: '18mm High-Density Waterproof WPC',
+                dimensions: '8ft × 4ft (Modular Panels)',
+                process: '2D Precision CNC Routing + PU Finish',
+                service: '2D/3D Partition & Jaali Cutting',
+                image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+                desc: 'Seamless floor-to-ceiling waterproof WPC divider screen machined with zero-burr compression bits and finished in warm alabaster matte PU.'
+            },
+            {
+                id: 2,
+                category: 'doors',
+                categoryLabel: 'Carved Doors & Gates',
+                title: '3D Relief Carved Burma Teak Main Door',
+                material: 'Wood & Teak',
+                materialSpec: '42mm Seasoned Burma Teakwood',
+                dimensions: '7.5ft × 4ft Single/Double Leaf',
+                process: '3-Axis Ball-Nose 3D Relief Carving',
+                service: '3D Wooden Door & Gate Carving',
+                image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+                desc: 'Deep-relief architectural floral and geometric carving engineered for luxury villa main entrances and temple pooja doors.'
+            },
+            {
+                id: 3,
+                category: 'doors',
+                categoryLabel: 'Carved Doors & Gates',
+                title: 'Laser-Cut Mild Steel Compound Gate',
+                material: 'Mild Steel & Stainless Steel',
+                materialSpec: '4mm HR Mild Steel Sheet + Epoxy Coat',
+                dimensions: '14ft × 6.5ft Sliding Gate',
+                process: 'High-Power Fiber Laser Cutting',
+                service: 'Laser Cutting & Metal Fabrication',
+                image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80',
+                desc: 'Heavy-duty exterior sliding gate panels precision-cut with crisp Moroccan lattice motifs and anti-corrosive powder coating.'
+            },
+            {
+                id: 4,
+                category: 'signage',
+                categoryLabel: 'Signage & 3D Letters',
+                title: 'PVD Brushed Brass & Backlit Reception Logo',
+                material: 'Mild Steel & Stainless Steel',
+                materialSpec: 'SS-304 PVD Gold + 10mm Cast Acrylic',
+                dimensions: '9ft × 2.5ft Corporate Emblem',
+                process: 'Fiber Laser + Warm LED Halo Assembly',
+                service: 'Signage, 3D Letters & Branding',
+                image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+                desc: 'Executive lobby branding fabricated from brushed PVD brass stainless steel mounted over laser-cut warm halo acrylic diffusers.'
+            },
+            {
+                id: 5,
+                category: 'facades',
+                categoryLabel: 'Facades & Industrial',
+                title: 'Exterior Fundermax HPL Balcony Jaali',
+                material: 'HPL (Stylam / Fundermax)',
+                materialSpec: '8mm Exterior-Grade HPL Laminate',
+                dimensions: '10ft × 4ft Elevation Louvers',
+                process: 'Carbide CNC Routing',
+                service: 'Exterior Facade & Arch Cladding',
+                image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+                desc: 'Weatherproof, UV-resistant exterior apartment balcony privacy screens designed to withstand heavy monsoon conditions.'
+            },
+            {
+                id: 6,
+                category: 'partitions',
+                categoryLabel: 'Partitions & Jaali',
+                title: 'Backlit MDF & Brass Pooja Backdrop',
+                material: 'MDF & Plywood',
+                materialSpec: '16mm HDHMR + Brushed Brass Inlay',
+                dimensions: '7ft × 5ft Feature Wall',
+                process: '2D CNC V-Groove & Profile Routing',
+                service: '2D/3D Partition & Jaali Cutting',
+                image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+                desc: 'Sacred mandap backdrop panel combining high-density moisture-resistant MDF latticework with warm indirect LED backlighting.'
+            },
+            {
+                id: 7,
+                category: 'signage',
+                categoryLabel: 'Signage & 3D Letters',
+                title: 'Laser-Engraved Villa Nameplates & Trophies',
+                material: 'Acrylic & Polycarbonate',
+                materialSpec: '12mm Cast Acrylic + Etched Brass Plate',
+                dimensions: '24in × 12in Custom Plaque',
+                process: 'CO2 Laser Polish + Fiber Marking',
+                service: 'Trophies, Mementos & Name Plates',
+                image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
+                desc: 'Bespoke residence nameplates, apartment door numbers, and corporate mementos with permanent high-contrast laser marking.'
+            },
+            {
+                id: 8,
+                category: 'facades',
+                categoryLabel: 'Facades & Industrial',
+                title: 'Shera Cement Board Elevation & Arch Panels',
+                material: 'Cement Board (Shera / SCG)',
+                materialSpec: '12mm Fiber Cement Board',
+                dimensions: '8ft × 4ft Exterior Arch Panels',
+                process: 'Diamond-Tool CNC Routing',
+                service: 'Exterior Facade & Arch Cladding',
+                image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+                desc: 'Termite-proof, fire-rated fiber cement board elevation screens and exterior architectural arches ready for exterior emulsion.'
+            }
+        ];
+
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('galleryGrid');
+            const filtered = filter === 'all'
+                ? galleryProjects
+                : galleryProjects.filter((p) => p.category === filter);
+
+            grid.innerHTML = filtered.map((project) => `
+        <div
+          onclick="openLightbox(${project.id})"
+          class="group rounded-2xl bg-alabaster border border-stoneLine hover:border-brass overflow-hidden shadow-soft cursor-pointer flex flex-col justify-between transition"
+        >
+          <div>
+            <div class="relative aspect-[4/3] bg-espresso overflow-hidden">
+              <img
+                src="${project.image}"
+                alt="${project.title}"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div style="display:none;" class="w-full h-full bg-espresso text-alabaster p-4 items-center justify-center text-center font-serif text-sm">
+                ${project.title}
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-espresso/85 text-alabaster text-[10px] font-semibold">
+                ${project.categoryLabel}
+              </span>
+              <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-alabaster/95 text-espresso group-hover:bg-brass group-hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </span>
+            </div>
+
+            <div class="p-4">
+              <h3 class="font-serif font-bold text-base text-espresso group-hover:text-brassDark transition line-clamp-2">
+                ${project.title}
+              </h3>
+              <p class="text-xs text-inkMuted mt-1.5">${project.materialSpec}</p>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2 border-t border-stoneLine/70 flex items-center justify-between text-[11px] font-semibold text-brassDark">
+            <span>Inspect Specs</span>
+            <span>&rarr;</span>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        document.querySelectorAll('.gallery-filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.gallery-filter-btn').forEach((b) => {
+                    b.classList.remove('active', 'bg-espresso', 'text-white');
+                    b.classList.add('bg-alabaster', 'text-espresso', 'border', 'border-stoneLine');
+                });
+                btn.classList.add('active', 'bg-espresso', 'text-white');
+                btn.classList.remove('bg-alabaster', 'text-espresso', 'border', 'border-stoneLine');
+                renderGallery(btn.dataset.galleryFilter);
+            });
+        });
+
+        function openLightbox(id) {
+            const item = galleryProjects.find((p) => p.id === id);
+            if (!item) return;
+
+            document.getElementById('lbCategory').textContent = item.categoryLabel;
+            document.getElementById('lbTitle').textContent = item.title;
+            document.getElementById('lbDesc').textContent = item.desc;
+            document.getElementById('lbMaterial').textContent = item.materialSpec;
+            document.getElementById('lbDimensions').textContent = item.dimensions;
+            document.getElementById('lbProcess').textContent = item.process;
+
+            const img = document.getElementById('lbImage');
+            img.src = item.image;
+            img.alt = item.title;
+
+            const inquireBtn = document.getElementById('lbInquireBtn');
+            inquireBtn.onclick = () => {
+                closeLightbox();
+                prefillAndScroll(item.service, item.material, item.dimensions, `Inspired by gallery project: ${item.title}`);
+            };
+
+            const modal = document.getElementById('galleryLightbox');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('galleryLightbox');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (!isMobileMenuOpen) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // ===========================================================
+        // 3. SERVICES & INTERACTIVE MATERIAL INSPECTOR
+        // ===========================================================
+        const servicesData = [
+            {
+                division: 'architectural',
+                divisionLabel: 'Architectural & Interior',
+                icon: 'fa-border-all',
+                title: '2D & 3D Partition Jaali Cutting',
+                desc: 'Custom geometric, floral, and parametric room dividers for living areas, foyers, and pooja spaces.'
+            },
+            {
+                division: 'architectural',
+                divisionLabel: 'Architectural & Interior',
+                icon: 'fa-door-open',
+                title: '3D Wooden Door & Gate Carving',
+                desc: 'Multi-pass relief carving on Burma teak, mahogany, and exterior gates with crisp sculptural depth.'
+            },
+            {
+                division: 'architectural',
+                divisionLabel: 'Architectural & Interior',
+                icon: 'fa-building',
+                title: 'Exterior Facade & Arch Cladding',
+                desc: 'Weatherproof HPL (Stylam/Fundermax) and Shera cement board balcony screens and elevation arches.'
+            },
+            {
+                division: 'signage',
+                divisionLabel: 'Signage & Branding',
+                icon: 'fa-font',
+                title: '3D Channel Letters & Brand Logos',
+                desc: 'Illuminated cast acrylic, ACP, and PVD brass corporate signage and showroom reception emblems.'
+            },
+            {
+                division: 'signage',
+                divisionLabel: 'Signage & Branding',
+                icon: 'fa-award',
+                title: 'Trophies, Nameplates & Mementos',
+                desc: 'Precision laser-engraved villa nameplates, flat numbers, direction boards, and custom awards.'
+            },
+            {
+                division: 'industrial',
+                divisionLabel: 'Industrial & Laser',
+                icon: 'fa-fire-flame-curved',
+                title: 'Fiber Laser Metal Cutting & Marking',
+                desc: 'High-speed burr-free cutting and permanent serial marking on Mild Steel, Stainless Steel, and Brass.'
+            }
+        ];
+
+        function renderServices(filter = 'all') {
+            const grid = document.getElementById('servicesGrid');
+            const filtered = filter === 'all'
+                ? servicesData
+                : servicesData.filter((s) => s.division === filter);
+
+            grid.innerHTML = filtered.map((s) => `
+        <div class="rounded-2xl bg-limestone border border-stoneLine hover:border-brass p-6 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-espresso text-brass flex items-center justify-center">
+                <i class="fa-solid ${s.icon}"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brassDark bg-brassTint px-2.5 py-1 rounded-full">
+                ${s.divisionLabel}
+              </span>
+            </div>
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-espresso">${s.title}</h3>
+            <p class="text-inkMuted text-sm mt-2 leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-stoneLine">
+            <button type="button" onclick="prefillAndScroll('${s.title}')" class="text-xs font-bold text-espresso hover:text-brass transition inline-flex items-center gap-1.5 cursor-pointer">
+              <span>Configure Job</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        document.querySelectorAll('.service-filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.service-filter-btn').forEach((b) => {
+                    b.classList.remove('active', 'bg-espresso', 'text-white');
+                    b.classList.add('bg-limestone', 'text-espresso', 'border', 'border-stoneLine');
+                });
+                btn.classList.add('active', 'bg-espresso', 'text-white');
+                btn.classList.remove('bg-limestone', 'text-espresso', 'border', 'border-stoneLine');
+                renderServices(btn.dataset.serviceFilter);
+            });
+        });
+
+        const materialsData = [
+            {
+                name: 'Wood & Teak',
+                category: 'Natural Hardwood',
+                thickness: '6mm – 75mm Solid',
+                tolerance: '±0.15mm 3-Axis CNC',
+                finish: 'PU Matte / Melamine',
+                summary: 'Seasoned Burma teak, mahogany, and hardwood slabs machined for 3D relief doors, temple panels, and bespoke furniture.',
+                apps: ['3D Entrance Doors', 'Pooja Mandaps', 'Wall Murals', 'Furniture Panels']
+            },
+            {
+                name: 'Multiwood / WPC',
+                category: 'Waterproof Polymer Board',
+                thickness: '6mm – 30mm Sheets',
+                tolerance: '±0.10mm Compression Bit',
+                finish: 'Duco / Matte PU Spray',
+                summary: '100% waterproof, termite-proof high-density PVC/WPC sheets ideal for interior jaali partitions and humid zones.',
+                apps: ['Living Room Dividers', 'False Ceiling Jaali', 'Washroom Partitions']
+            },
+            {
+                name: 'MDF & Plywood',
+                category: 'Engineered Wood',
+                thickness: '3mm – 35mm Sheets',
+                tolerance: '±0.10mm High-Speed CNC',
+                finish: 'Veneer / Laminate / Duco',
+                summary: 'Smooth-core HDHMR, MDF, and marine plywood sheets for precision cabinetry, acoustic panels, and decorative screens.',
+                apps: ['Acoustic Wall Panels', 'Modular Carcasses', 'Decorative Grills']
+            },
+            {
+                name: 'HPL (Stylam / Fundermax)',
+                category: 'Exterior High-Pressure Laminate',
+                thickness: '6mm – 12mm Compact',
+                tolerance: '±0.10mm Carbide Tool',
+                finish: 'UV-Stable Architectural',
+                summary: 'High-density exterior cladding boards engineered for monsoon-proof building facades, balcony screens, and gates.',
+                apps: ['Exterior Facade Screens', 'Balcony Privacy Jaali', 'Gate Cladding']
+            },
+            {
+                name: 'Cement Board (Shera / SCG)',
+                category: 'Fiber Cement Composite',
+                thickness: '8mm – 18mm Heavy Duty',
+                tolerance: '±0.20mm Diamond Tool',
+                finish: 'Exterior Emulsion / Texture',
+                summary: 'Fire-rated, moisture-impervious fiber cement boards for exterior architectural arches, soffits, and ventilation screens.',
+                apps: ['Exterior Arches', 'Compound Wall Jaali', 'Soffit Vents']
+            },
+            {
+                name: 'ACP',
+                category: 'Aluminium Composite Panel',
+                thickness: '3mm – 6mm PVDF',
+                tolerance: '±0.10mm V-Groove & Cut',
+                finish: 'Metallic / Brushed PVDF',
+                summary: 'Lightweight rigid aluminium composite panels for commercial showroom fascias, 3D tray folding, and perforated screens.',
+                apps: ['Showroom Elevation', 'Signage Backings', 'Perforated Louvers']
+            },
+            {
+                name: 'Acrylic & Polycarbonate',
+                category: 'Optical Polymer',
+                thickness: '2mm – 25mm Cast Sheet',
+                tolerance: '±0.05mm CO2 Laser',
+                finish: 'Flame-Polished Crystal',
+                summary: 'Optical-grade cast acrylic sheets laser-cut with mirror-smooth edges for backlit 3D channel letters, trophies, and displays.',
+                apps: ['3D LED Letters', 'Corporate Trophies', 'Villa Nameplates']
+            },
+            {
+                name: 'Mild Steel & Stainless Steel',
+                category: 'Architectural & Industrial Metal',
+                thickness: '0.8mm – 16mm Plate',
+                tolerance: '±0.05mm Fiber Laser',
+                finish: 'PVD Brass / Powder Coat',
+                summary: 'Burr-free fiber laser cutting and permanent engraving on SS-304, SS-316, Corten, and Mild Steel sheets.',
+                apps: ['Main Gates & Railings', 'PVD Brass Partitions', 'Industrial Tags']
+            },
+            {
+                name: 'Thermocol',
+                category: 'EPS Foam & Moulds',
+                thickness: '25mm – 300mm Block',
+                tolerance: '±0.50mm 3D Contour',
+                finish: 'Raw Mould / Coated',
+                summary: 'High-density EPS thermocol carving for civil concrete casting moulds, architectural cornices, and event stage props.',
+                apps: ['Civil Concrete Moulds', 'Cornice Prototypes', 'Event Stage Props']
+            }
+        ];
+
+        let selectedMaterialObj = materialsData[0];
+
+        function renderMaterialInspector(activeIndex = 0) {
+            selectedMaterialObj = materialsData[activeIndex];
+            const pillsEl = document.getElementById('materialPills');
+
+            pillsEl.innerHTML = materialsData.map((m, idx) => `
+        <button
+          type="button"
+          onclick="renderMaterialInspector(${idx})"
+          class="shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${idx === activeIndex
+                    ? 'bg-espresso text-white shadow-sm'
+                    : 'bg-alabaster text-espresso border border-stoneLine hover:border-brass'
+                }"
+        >
+          ${m.name}
+        </button>
+      `).join('');
+
+            document.getElementById('matCategoryBadge').textContent = selectedMaterialObj.category;
+            document.getElementById('matTitle').textContent = selectedMaterialObj.name;
+            document.getElementById('matSummary').textContent = selectedMaterialObj.summary;
+            document.getElementById('matThickness').textContent = selectedMaterialObj.thickness;
+            document.getElementById('matTolerance').textContent = selectedMaterialObj.tolerance;
+            document.getElementById('matFinish').textContent = selectedMaterialObj.finish;
+
+            document.getElementById('matApps').innerHTML = selectedMaterialObj.apps.map((app) => `
+        <span class="px-3 py-1 rounded-full bg-limestone border border-stoneLine text-xs font-medium text-inkMuted">${app}</span>
+      `).join('');
+
+            document.getElementById('matUseInQuoteBtn').onclick = () => {
+                prefillAndScroll(null, selectedMaterialObj.name);
+            };
+        }
+
+        // ===========================================================
+        // 4. QUOTE CONFIGURATOR, PRE-FILL & WHATSAPP INTEGRATION
+        // ===========================================================
+        function updateLiveSpec() {
+            const name = document.getElementById('qName').value.trim() || 'Prospective Client';
+            const role = document.getElementById('qRole').value;
+            const service = document.getElementById('qService').value;
+            const material = document.getElementById('qMaterial').value;
+            const dims = document.getElementById('qDimensions').value.trim() || 'Custom Size';
+            const qty = parseInt(document.getElementById('qQty').value, 10) || 1;
+            const notes = document.getElementById('qNotes').value.trim();
+
+            // Dynamic turnaround estimation
+            const badge = document.getElementById('turnaroundBadge');
+            if (qty >= 10 || service.includes('3D Wooden Door')) {
+                badge.textContent = 'Est. 3–5 Days Turnaround';
+            } else {
+                badge.textContent = 'Est. 24–48h Turnaround';
+            }
+
+            const output = document.getElementById('liveSpecOutput');
+            output.innerHTML = `
+        <p><span class="text-brass">Client:</span> ${escapeHtml(name)} (${escapeHtml(role)})</p>
+        <p><span class="text-brass">Service:</span> ${escapeHtml(service)}</p>
+        <p><span class="text-brass">Material:</span> ${escapeHtml(material)}</p>
+        <p><span class="text-brass">Size &amp; Qty:</span> ${escapeHtml(dims)} &times; ${qty} unit(s)</p>
+        ${notes ? `<p><span class="text-brass">Notes:</span> ${escapeHtml(notes)}</p>` : ''}
+      `;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[m]));
+        }
+
+        function buildPlainTextSpec() {
+            const name = document.getElementById('qName').value.trim() || 'Prospective Client';
+            const role = document.getElementById('qRole').value;
+            const service = document.getElementById('qService').value;
+            const material = document.getElementById('qMaterial').value;
+            const dims = document.getElementById('qDimensions').value.trim() || 'Custom Size';
+            const qty = parseInt(document.getElementById('qQty').value, 10) || 1;
+            const notes = document.getElementById('qNotes').value.trim();
+
+            return [
+                `*${BRANCH_NAME} — Quote Request*`,
+                `• Client: ${name} (${role})`,
+                `• Service: ${service}`,
+                `• Material: ${material}`,
+                `• Dimensions: ${dims}`,
+                `• Quantity: ${qty} unit(s)`,
+                notes ? `• Notes: ${notes}` : null
+            ].filter(Boolean).join('\n');
+        }
+
+        function sendWhatsAppQuote() {
+            const text = encodeURIComponent(buildPlainTextSpec());
+            window.open(`https://wa.me/${BRANCH_WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener');
+        }
+
+        function openQuickWhatsApp() {
+            const text = encodeURIComponent(`Hello ${BRANCH_NAME}, I would like to inquire about CNC cutting / laser fabrication.`);
+            window.open(`https://wa.me/${BRANCH_WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener');
+        }
+
+        function copyJobSpec() {
+            const text = buildPlainTextSpec();
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Job specification copied to clipboard');
+            } catch (err) {
+                showToast('Unable to copy automatically');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function prefillAndScroll(serviceVal, materialVal, dimsVal, noteVal) {
+            if (serviceVal) {
+                const sSelect = document.getElementById('qService');
+                for (let opt of sSelect.options) {
+                    if (opt.value === serviceVal) {
+                        sSelect.value = serviceVal;
+                        break;
+                    }
+                }
+            }
+            if (materialVal) {
+                const mSelect = document.getElementById('qMaterial');
+                for (let opt of mSelect.options) {
+                    if (opt.value === materialVal) {
+                        mSelect.value = materialVal;
+                        break;
+                    }
+                }
+            }
+            if (dimsVal) {
+                document.getElementById('qDimensions').value = dimsVal;
+            }
+            if (noteVal) {
+                document.getElementById('qNotes').value = noteVal;
+            }
+
+            updateLiveSpec();
+            document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+            showToast('Quote builder pre-filled with selected specs');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastBanner');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2800);
+        }
+
+        // Attach live listeners to quote inputs
+        ['qName', 'qRole', 'qService', 'qMaterial', 'qDimensions', 'qQty', 'qNotes'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', updateLiveSpec);
+                el.addEventListener('change', updateLiveSpec);
+            }
+        });
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            renderGallery('all');
+            renderServices('all');
+            renderMaterialInspector(0);
+            updateLiveSpec();
+        });
+    </script>
+</body>
+
+</html>
